@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishAware | Final Year Project Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div>
+        <h1>PhishAware</h1>
+        <p class="subtitle">Phishing Awareness and Detection Web Application</p>
+      </div>
+      <div class="nav-badge">Final Year Project Prototype</div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+
+    <section id="landingSection" class="panel hero-panel">
+      <div class="hero-grid">
+        <div>
+          <span class="mini-tag">Cybersecurity Awareness Training</span>
+          <h2>Practise identifying phishing attempts through realistic examples and instant feedback.</h2>
+          <p>
+            This prototype supports users in recognising phishing indicators through short interactive
+            scenarios, scoring, explanations, and pre/post evaluation.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="btn btn-primary" id="continueGuestBtn">Continue as Guest</button>
+            <button class="btn btn-secondary" id="showAdminLoginBtn">Admin Login</button>
+            <button class="btn btn-outline-dark" id="toggleAboutBtn">About the Project</button>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <h3>What the system includes</h3>
+          <ul>
+            <li>Guest participant flow</li>
+            <li>Pre-use awareness questionnaire</li>
+            <li>User motivation question</li>
+            <li>Email and website-style phishing examples</li>
+            <li>Hidden hints until the user answers</li>
+            <li>Instant explanations and key learning points</li>
+            <li>Admin-only CSV export for evaluation data</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="aboutSection" class="panel hidden">
+      <h2>About This Project</h2>
+
+      <p>
+        <strong>Created by Vitalii Tymkov</strong><br>
+        BSc (Hons) Computer Science, University of West London
+      </p>
+
+      <p>
+        PhishAware is an educational web application prototype developed for a final year Computer
+        Science project. The purpose of the system is not to detect real phishing attacks automatically,
+        but to improve user awareness through active learning.
+      </p>
+
+      <p>
+        Participants complete a short pre-use questionnaire, classify realistic examples, receive
+        immediate feedback, and then complete a post-use questionnaire. The administrator can export
+        anonymous results for analysis.
+      </p>
+    </section>
+
+    <section id="adminLoginSection" class="panel hidden auth-panel">
+      <h2>Admin Login</h2>
+      <p>Only the administrator can access stored response summaries and CSV export tools.</p>
+
+      <form id="adminLoginForm" class="form-grid compact-form">
+        <div class="form-group">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" required />
+        </div>
+
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required />
+        </div>
+
+        <div class="form-group full-width button-row">
+          <button type="submit" class="btn btn-primary">Log In</button>
+          <button type="button" class="btn btn-light" id="cancelAdminLoginBtn">Cancel</button>
+        </div>
+      </form>
+
+      <div id="adminLoginMessage" class="feedback hidden"></div>
+    </section>
+
+    <section id="dashboardSection" class="panel hidden">
+      <h2>Participant Dashboard</h2>
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <span class="stat-title">Current Stage</span>
+          <span class="stat-value" id="currentStage">Not Started</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Score</span>
+          <span class="stat-value" id="currentScore">0 / 10</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Progress</span>
+          <span class="stat-value" id="currentProgress">0%</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Threshold</span>
+          <span class="stat-value" id="passThreshold">7 / 10</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="consentSection" class="panel hidden">
+      <div class="section-head">
+        <h2>Participant Information</h2>
+        <p>Please read this short notice before continuing.</p>
+      </div>
+
+      <div class="notice-box">
+        <p>
+          This prototype is part of a university final year project investigating phishing awareness.
+          Your responses will be used only for academic evaluation. You do not need to provide your real
+          name, and no sensitive personal or financial information will be collected.
+        </p>
+        <p>
+          Your answers will be stored locally on this device and can later be exported by the administrator
+          for analysis. Participation is voluntary.
+        </p>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="consentCheckbox" />
+        I understand the purpose of this activity and agree to take part.
+      </label>
+
+      <div class="results-actions">
+        <button class="btn btn-primary" id="consentContinueBtn">Continue</button>
+         <button class="btn btn-light" id="consentBackHomeBtn">Back to Main Menu</button>
+      </div>
+
+      <div id="consentMessage" class="feedback hidden"></div>
+    </section>
+
+    <section id="preQuestionnaireSection" class="panel hidden">
+      <div class="section-head">
+        <h2>Pre-Use Questionnaire</h2>
+        <p>This section records your current awareness before using the main activity.</p>
+      </div>
+
+      <form id="preQuestionnaireForm" class="form-grid">
+        <div class="form-group">
+          <label for="preName">Name or nickname (optional)</label>
+          <input type="text" id="preName" placeholder="Optional" />
+        </div>
+
+        <div class="form-group">
+          <label for="preAgeRange">Age range</label>
+          <select id="preAgeRange" required>
+            <option value="">Select one</option>
+            <option>18-24</option>
+            <option>25-34</option>
+            <option>35-44</option>
+            <option>45-54</option>
+            <option>55+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="preBackground">Technical background</label>
+          <select id="preBackground" required>
+            <option value="">Select one</option>
+            <option>Non-technical</option>
+            <option>Some technical knowledge</option>
+            <option>Technical / IT-related</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="preMotivation">Reason for completing this activity</label>
+          <select id="preMotivation" required>
+            <option value="">Select one</option>
+            <option>Required training for an organisation, workplace, or course</option>
+            <option>Personal learning / I want to improve my own phishing awareness</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="preAwareness">How aware are you of suspicious emails or websites?</label>
+          <select id="preAwareness" required>
+            <option value="">Select one</option>
+            <option>Very aware</option>
+            <option>Moderately aware</option>
+            <option>Slightly aware</option>
+            <option>Not aware</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="preConfidence">How confident are you in spotting phishing attempts?</label>
+          <select id="preConfidence" required>
+            <option value="">Select one</option>
+            <option>Very confident</option>
+            <option>Quite confident</option>
+            <option>Not very confident</option>
+            <option>Not confident at all</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="preExperience">Have you seen suspicious emails or scam messages before?</label>
+          <select id="preExperience" required>
+            <option value="">Select one</option>
+            <option>Yes, many times</option>
+            <option>Yes, a few times</option>
+            <option>Not sure</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="preIndicators">What signs would make you suspicious?</label>
+          <textarea id="preIndicators" rows="4" placeholder="For example: strange sender address, urgent language, suspicious links, spelling mistakes..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <button type="submit" class="btn btn-primary">Start Main Activity</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="mainActivitySection" class="panel hidden">
+      <div class="section-head">
+        <h2>Main Phishing Awareness Activity</h2>
+        <p>
+          Decide whether each example is phishing or legitimate. Warning signs are hidden until after you answer.
+        </p>
+      </div>
+
+      <div class="activity-stats">
+        <div class="mini-stat">
+          <span class="mini-label">Example Type</span>
+          <span class="mini-value" id="exampleTypeBadge">Email</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-label">Learner Level</span>
+          <span class="mini-value" id="learnerLevel">Beginner</span>
+        </div>
+      </div>
+
+      <div class="activity-top">
+        <div class="progress-info">
+          <span id="activityQuestionText">Example 1</span>
+          <span id="activityCounter">1 / 10</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="activityProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div id="activityQuestionBox"></div>
+
+        <div class="answer-buttons">
+          <button class="btn btn-danger answer-btn" id="markPhishingBtn">Phishing</button>
+          <button class="btn btn-success answer-btn" id="markLegitimateBtn">Legitimate</button>
+        </div>
+
+        <div id="activityFeedback" class="feedback hidden"></div>
+
+        <div class="next-row">
+          <button class="btn btn-primary hidden" id="nextActivityBtn">Next Example</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="panel hidden">
+      <h2>Main Activity Results</h2>
+
+      <div class="results-grid">
+        <div class="result-card">
+          <span class="result-label">Final Score</span>
+          <span class="result-value" id="finalScore">0 / 10</span>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Accuracy</span>
+          <span class="result-value" id="finalAccuracy">0%</span>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Threshold Result</span>
+          <span class="result-value" id="thresholdResult">Not met</span>
+        </div>
+        <div class="result-card">
+          <span class="result-label">Learner Level</span>
+          <span class="result-value" id="finalLevel">Beginner</span>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h3>Performance Summary</h3>
+        <p id="performanceSummary"></p>
+      </div>
+
+      <div class="summary-box">
+        <h3>Personalised Review</h3>
+        <ul id="mistakeReviewList" class="learning-list"></ul>
+      </div>
+
+      <div class="summary-box">
+        <h3>Key Learning Points</h3>
+        <ul id="learningPointsList" class="learning-list"></ul>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-primary" id="toPostQuestionnaireBtn">Continue to Post-Use Questionnaire</button>
+      </div>
+    </section>
+
+    <section id="postQuestionnaireSection" class="panel hidden">
+      <div class="section-head">
+        <h2>Post-Use Questionnaire</h2>
+        <p>This section records your experience after completing the activity.</p>
+      </div>
+
+      <form id="postQuestionnaireForm" class="form-grid">
+        <div class="form-group">
+          <label for="postConfidence">How confident do you now feel about identifying phishing?</label>
+          <select id="postConfidence" required>
+            <option value="">Select one</option>
+            <option>Much more confident</option>
+            <option>More confident</option>
+            <option>About the same</option>
+            <option>Less confident</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="postUsability">How easy was the system to use?</label>
+          <select id="postUsability" required>
+            <option value="">Select one</option>
+            <option>Very easy</option>
+            <option>Easy</option>
+            <option>Average</option>
+            <option>Difficult</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="postClarity">How clear were the explanations?</label>
+          <select id="postClarity" required>
+            <option value="">Select one</option>
+            <option>Very clear</option>
+            <option>Clear</option>
+            <option>Somewhat clear</option>
+            <option>Unclear</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="postEngagement">How engaging was the activity?</label>
+          <select id="postEngagement" required>
+            <option value="">Select one</option>
+            <option>Very engaging</option>
+            <option>Quite engaging</option>
+            <option>Slightly engaging</option>
+            <option>Not engaging</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="postLearning">Do you feel the activity improved your phishing awareness? Why?</label>
+          <textarea id="postLearning" rows="4" placeholder="Write your opinion here..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="postSuggestions">Any suggestions for improvement?</label>
+          <textarea id="postSuggestions" rows="4" placeholder="Write your suggestions here..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <button type="submit" class="btn btn-primary">Submit Final Feedback</button>
+        </div>
+      </form>
+
+      <div id="postQuestionnaireMessage" class="feedback hidden"></div>
+    </section>
+
+    <section id="completionSection" class="panel hidden">
+      <h2>Thank You</h2>
+      <p>
+        Your session has been completed successfully. Your response has been stored on this device
+        for later anonymous analysis by the administrator.
+      </p>
+
+      <div class="results-actions">
+        <button class="btn btn-primary" id="restartGuestFlowBtn">Return to Home</button>
+      </div>
+    </section>
+
+    <section id="adminDashboardSection" class="panel hidden">
+      <div class="admin-top">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>Restricted tools for viewing summaries and exporting participant data.</p>
+        </div>
+        <button class="btn btn-light" id="adminLogoutBtn">Log Out</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <span class="stat-title">Stored Responses</span>
+          <span class="stat-value" id="adminStoredCount">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Average Score</span>
+          <span class="stat-value" id="adminAverageScore">0.0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Average Accuracy</span>
+          <span class="stat-value" id="adminAverageAccuracy">0%</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Threshold Met</span>
+          <span class="stat-value" id="adminThresholdMetCount">0</span>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h3>Admin Notes</h3>
+        <p>
+          Exported CSV data can be opened in Excel or Google Sheets to calculate averages,
+          percentages, confidence changes, motivation groups, and common feedback themes for the report.
+        </p>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn btn-primary" id="exportCsvBtn">Export Results to CSV</button>
+        <button class="btn btn-secondary" id="refreshAdminStatsBtn">Refresh Summary</button>
+        <button class="btn btn-danger" id="clearDataBtn">Clear Stored Results</button>
+      </div>
+
+      <div id="adminMessage" class="feedback hidden"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>PhishAware | Created by Vitalii Tymkov | Final Year Project Prototype | HTML, CSS, JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
